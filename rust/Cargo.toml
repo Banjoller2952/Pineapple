@@ -1,0 +1,98 @@
+# ============================================================================
+# Cargo.toml: Kurikulum Belajar Bahasa Rust (Rust Learning Curriculum)
+# ============================================================================
+
+[package]
+name = "rust_kurikulum"
+version = "1.0.0"
+edition = "2021"
+description = "Kurikulum belajar bahasa Rust dari nol hingga advanced — contoh kode idiomatic untuk setiap minggu pembelajaran"
+license = "MIT"
+authors = ["Rust Curriculum Contributors"]
+readme = "README.md"
+keywords = ["rust", "learning", "curriculum", "education", "idiomatic-rust"]
+categories = ["development-tools::cargo-plugins", "educational"]
+
+[dependencies]
+# Contoh dependencies untuk latihan Minggu 1 (Tebak Angka)
+rand = "0.8"
+
+# Contoh dependencies untuk latihan Minggu 4 (Error Handling, File I/O)
+# (tidak dibutuhkan tambahan, pakai std library)
+
+# Contoh dependencies untuk latihan Minggu 6 (Async / Tokio)
+tokio = { version = "1", features = ["full"] }
+
+# Contoh dependencies untuk latihan Minggu 7 (Macros / Proc macros)
+# (proc-macro biasanya di project terpisah)
+
+[dev-dependencies]
+# Untuk testing (Minggu 4+)
+# assert_cmd = "2.0"
+
+[[bin]]
+name = "hello_world"
+path = "src/hello_world/main.rs"
+
+[[bin]]
+name = "tebak_angka"
+path = "src/minggu1/tebak_angka.rs"
+
+[[bin]]
+name = "kalkulator"
+path = "src/minggu1/kalkulator.rs"
+
+[[bin]]
+name = "ownership_demo"
+path = "src/minggu2/ownership.rs"
+
+[[bin]]
+name = "borrowing_demo"
+path = "src/minggu2/borrowing.rs"
+
+[[bin]]
+name = "struct_enum_demo"
+path = "src/minggu3/struct_enum.rs"
+
+[[bin]]
+name = "trait_demo"
+path = "src/minggu3/trait.rs"
+
+[[bin]]
+name = "error_handling"
+path = "src/minggu4/error_handling.rs"
+
+[[bin]]
+name = "collections_iter"
+path = "src/minggu4/collections_iter.rs"
+
+[[bin]]
+name = "smart_pointers"
+path = "src/minggu5/smart_pointers.rs"
+
+[[bin]]
+name = "concurrency"
+path = "src/minggu5/concurrency.rs"
+
+[[bin]]
+name = "async_server"
+path = "src/minggu6/async_server.rs"
+
+[[bin]]
+name = "macro_demo"
+path = "src/minggu7/macro_demo.rs"
+
+[[bin]]
+name = "ffi_demo"
+path = "src/minggu8/ffi_demo.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = true
+
