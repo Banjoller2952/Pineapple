@@ -56,10 +56,17 @@ fn main() {
     let tiada: Option<i32> = None;
     // tiada.unwrap(); // ❌ PANIK! Jangan gunakan pada None
 
-    // expect dengan pesan kustom
-    match tiada.expect("Nilai harus ada!") {
-        _ => unreachable!(),
+    match tiada {
+        Some(nilai) => println!("   Nilai: {}", nilai),
+        None => println!("   Nilai tidak tersedia"),
     }
+
+    // expect hanya digunakan di sini karena nilai memang diketahui tersedia.
+    let nilai_yakin = Some(7);
+    println!(
+        "   expect pada Some = {}",
+        nilai_yakin.expect("Nilai seharusnya tersedia")
+    );
 
     // --- Operator ? ---
     println!("\n3. Operator ? (propagasi error):");

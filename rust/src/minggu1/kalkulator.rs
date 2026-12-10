@@ -1,7 +1,7 @@
 //! Program Kalkulator Sederhana — Latihan Minggu 1
 //! Menggunakan: match, fungsi, input/output, dan tipe data dasar
 
-use std::io;
+use std::io::{self, Write};
 
 fn main() {
     println!("========================================");
@@ -16,7 +16,7 @@ fn main() {
         println!("  4. Pembagian (/)");
         println!("  5. Keluar");
         print!("Pilihan: ");
-        let _ = std::io::stdout().flush();
+        io::stdout().flush().expect("Gagal menampilkan pilihan");
 
         let mut pilihan = String::new();
         io::stdin().read_line(&mut pilihan).expect("Gagal membaca input");
@@ -34,11 +34,11 @@ fn main() {
         }
 
         print!("Masukkan angka pertama: ");
-        let _ = std::io::stdout().flush();
+        io::stdout().flush().expect("Gagal menampilkan prompt");
         let a: f64 = baca_angka();
 
         print!("Masukkan angka kedua: ");
-        let _ = std::io::stdout().flush();
+        io::stdout().flush().expect("Gagal menampilkan prompt");
         let b: f64 = baca_angka();
 
         let hasil = match pilihan {

@@ -49,7 +49,7 @@ fn main() {
     // --- Closures ---
     println!("\n5. Closures:");
     let tambah_satu = |x: i32| x + 1;
-    println("   tambah_satu(5) = {}", tambah_satu(5));
+    println!("   tambah_satu(5) = {}", tambah_satu(5));
 
     let luas = |panjang: f64, lebar: f64| panjang * lebar;
     println!("   luas(5.0, 3.0) = {}", luas(5.0, 3.0));

@@ -24,7 +24,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 Ok(_) => {
                     let response =
                         "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 13\r\n\r\nHello, World!";
-                    let _ = socket.write_all(response.as_bytes()).await;
+                    if let Err(e) = socket.write_all(response.as_bytes()).await {
+                        eprintln!("Gagal mengirim respons: {}", e);
+                    }
                 }
                 Err(e) => {
                     eprintln!("Gagal membaca dari socket: {}", e);

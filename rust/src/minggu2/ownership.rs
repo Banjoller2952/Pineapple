@@ -45,11 +45,3 @@ fn give_ownership() -> String {
     let s = String::from("dikembalikan dari fungsi");
     s // s dipindahkan ke pemanggil
 }
-
-// Helper untuk println dengan format (karena macro print! tidak mendukung format string langsung)
-fn println(format: &str, value: &str) {
-    use std::fmt::Write;
-    let mut output = String::new();
-    write!(&mut output, format, value).unwrap();
-    std::io::println(&output);
-}

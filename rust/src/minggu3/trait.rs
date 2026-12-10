@@ -11,13 +11,16 @@ trait Ringkasan {
 struct Artikel {
     judul: String,
     penulis: String,
+    #[allow(dead_code)]
     konten: String,
 }
 
 struct Tweet {
     username: String,
     konten: String,
+    #[allow(dead_code)]
     balasan: bool,
+    #[allow(dead_code)]
     retweet: bool,
 }
 

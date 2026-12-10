@@ -26,7 +26,7 @@ fn main() {
 
     // --- Contoh 4: Aturan Borrowing ---
     println!("\n4. Aturan Borrowing (salah satu dari dua):");
-    let mut s3 = String::from("hello");
+    let s3 = String::from("hello");
     let r3 = &s3; // OK: immutable borrow
     let r4 = &s3; // OK: banyak immutable borrow
     println!("   r3 = '{}', r4 = '{}'", r3, r4);

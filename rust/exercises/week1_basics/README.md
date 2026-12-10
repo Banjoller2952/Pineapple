@@ -24,8 +24,20 @@ Buat program yang mencetak tabel perkalian 1 hingga 10 menggunakan nested loop.
 - Output yang benar sesuai spesifikasi
 
 ## Cara Menjalankan
+
+### Dari project utama (rekomendasi)
 ```bash
-cd exercises/week1_basics
-# Buat project baru atau tambahkan file ke project utama
-cargo run --bin nama_program
+# Dari folder wifi_pineapple/rust/
+cargo run --bin tebak_angka_simple
+cargo run --bin kalkulator
 ```
+
+### Solusi referensi
+Jawaban lengkap ada di folder `exercises/solutions/`:
+- `kalkulator_suhu.rs` — jawaban Soal 1
+- `fibonacci.rs` — jawaban Soal 2
+- `cek_prima.rs` — jawaban Soal 3
+- `tabel_perkalian.rs` — jawaban Soal 4
+
+### Template untuk mulai
+Gunakan `exercises/week1_basics/template.rs` sebagai titik awal.

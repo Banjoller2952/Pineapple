@@ -18,26 +18,16 @@ fn main() {
         println!("   Nilai melalui raw pointer: {}", *ptr);
     }
 
-    // --- Contoh 2: Unsafe block untuk operasi yang tidak aman ---
-    println!("\n2. Unsafe Block:");
-    let mut v = vec![1, 2, 3, 4, 5];
-    let r = &mut v[..];
-
-    unsafe {
-        // Menggunakan get_unchecked untuk akses tanpa bounds checking
-        let referensi = r.get_unchecked(2);
-        println!("   Elemen index 2 (get_unchecked): {}", referensi);
-    }
-
-    // --- Contoh 3: FFI ke C (printf) ---
-    println!("\n3. FFI ke C (memanggil printf dari libc):");
+    // --- Contoh 2: FFI ke C (printf) ---
+    println!("\n2. FFI ke C (memanggil printf):");
     let pesan = CString::new("Halo dari Rust melalui FFI!\n").unwrap();
+    let format = CString::new("%s").unwrap();
     unsafe {
-        libc_printf(pesan.as_ptr());
+        c_printf(format.as_ptr(), pesan.as_ptr());
     }
 
-    // --- Contoh 4: Membaca dan menulis memory mentah ---
-    println!("\n4. Read/Write Memory Mentah:");
+    // --- Contoh 3: Menulis melalui raw pointer ---
+    println!("\n3. Menulis melalui raw pointer:");
     let mut nilai = 100;
     let ptr_nilai = &mut nilai as *mut i32;
 
@@ -46,12 +36,22 @@ fn main() {
         println!("   Nilai setelah diubah via raw pointer: {}", nilai);
     }
 
-    println!("\n⚠️  PERINGATAN: `unsafe` melewati semua jaminan keamanan Rust.");
-    println!("   Gunakan hanya ketika benar-benar diperlukan.");
+    println!("\n⚠️  `unsafe` menandai operasi yang kontrak keselamatannya harus dijaga programmer.");
+    println!("   Gunakan hanya jika diperlukan dan pastikan pointer tetap valid.");
     println!("\n✅ Unsafe & FFI selesai!");
 }
 
-// Deklarasi fungsi C dari libc
+// Nama library C berbeda antara platform Unix dan Windows.
+#[cfg(unix)]
+#[link(name = "c")]
 extern "C" {
-    fn libc_printf(format: *const i8, ...) -> c_int;
+    #[link_name = "printf"]
+    fn c_printf(format: *const i8, ...) -> c_int;
+}
+
+#[cfg(windows)]
+#[link(name = "msvcrt")]
+extern "C" {
+    #[link_name = "printf"]
+    fn c_printf(format: *const i8, ...) -> c_int;
 }

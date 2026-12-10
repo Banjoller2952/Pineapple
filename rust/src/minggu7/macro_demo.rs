@@ -4,14 +4,14 @@
 //! Macro untuk mencetak log dengan nama file dan baris
 macro_rules! log_dari {
     ($($arg:tt)*) => {
-        println!("[{}:{}] {}", file!(), line!, format_args!($($arg)*))
+        println!("[{}:{}] {}", file!(), line!(), format_args!($($arg)*))
     };
 }
 
 //! Macro untuk membuat getter sederhana
 macro_rules! buat_getter {
-    ($nama_metode:ident, $nama_field:ident) => {
-        fn $nama_metode(&self) -> &$nama_field {
+    ($nama_metode:ident, $nama_field:ident, $tipe:ty) => {
+        fn $nama_metode(&self) -> &$tipe {
             &self.$nama_field
         }
     };
@@ -23,8 +23,8 @@ struct Pengguna {
 }
 
 impl Pengguna {
-    buat_getter!(nama, nama);
-    buat_getter!(email, email);
+    buat_getter!(nama, nama, String);
+    buat_getter!(email, email, String);
 }
 
 fn main() {
